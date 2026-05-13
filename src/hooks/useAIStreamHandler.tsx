@@ -275,6 +275,8 @@ const useAIChatStreamHandler = () => {
                   lastMessage.content += jsonBlock
                   lastContent = jsonBlock
                 } else if (
+                  lastMessage &&
+                  lastMessage.role === 'agent' &&
                   chunk.response_audio?.transcript &&
                   typeof chunk.response_audio?.transcript === 'string'
                 ) {
@@ -282,7 +284,8 @@ const useAIChatStreamHandler = () => {
                   lastMessage.response_audio = {
                     ...lastMessage.response_audio,
                     transcript:
-                      lastMessage.response_audio?.transcript + transcript
+                      (lastMessage.response_audio?.transcript ?? '') +
+                      transcript
                   }
                 }
                 return newMessages

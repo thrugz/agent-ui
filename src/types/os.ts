@@ -177,11 +177,6 @@ export interface AgentExtraData {
   references?: ReferenceData[]
 }
 
-export interface AgentExtraData {
-  reasoning_messages?: ReasoningMessage[]
-  references?: ReferenceData[]
-}
-
 export interface ReasoningMessage {
   role: 'user' | 'tool' | 'system' | 'assistant'
   content: string | null
