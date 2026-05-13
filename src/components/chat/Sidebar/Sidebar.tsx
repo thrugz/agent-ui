@@ -58,6 +58,7 @@ const Endpoint = () => {
     isEndpointActive,
     setSelectedEndpoint,
     setAgents,
+    setTeams,
     setSessionsData,
     setMessages
   } = useStore()
@@ -68,6 +69,7 @@ const Endpoint = () => {
   const [isHovering, setIsHovering] = useState(false)
   const [isRotating, setIsRotating] = useState(false)
   const [, setAgentId] = useQueryState('agent')
+  const [, setTeamId] = useQueryState('team')
   const [, setSessionId] = useQueryState('session')
 
   useEffect(() => {
@@ -86,10 +88,12 @@ const Endpoint = () => {
     const cleanEndpoint = endpointValue.replace(/\/$/, '').trim()
     setSelectedEndpoint(cleanEndpoint)
     setAgentId(null)
+    setTeamId(null)
     setSessionId(null)
     setIsEditing(false)
     setIsHovering(false)
     setAgents([])
+    setTeams([])
     setSessionsData([])
     setMessages([])
   }
